@@ -223,11 +223,11 @@ NOTE 2: On Android 12 and later, an HTTPS URL that is not a verified Android App
 
 ## Confirming the Same End-User
 
-OAuth does not identify the end-user to the client, and the FAPI 2.0 Security Profile [@FAPI2_Security_Profile] does not require OpenID Connect. Where a client needs to confirm that the same end-user is authorizing again, for example to extend an existing grant, it can use OpenID Connect and either send an `id_token_hint` or request the expected `sub` value using the `claims` parameter, as described in Section 3.1.2.2 of [@OIDC]. The client should then check the `sub` claim in the returned ID Token.
+OAuth does not identify the end-user to the client, and the FAPI 2.0 Security Profile [@FAPI2_Security_Profile] does not require OpenID Connect. Where a client needs to confirm that the same end-user is authorizing again, for example to extend an existing grant, it can use OpenID Connect and send the ID Token from the earlier authorization in the `id_token_hint` parameter (Section 3.1.2.1 of [@OIDC]). The client should then check that the `sub` claim in the returned ID Token is the same. Requesting the expected `sub` value using the `claims` parameter (Section 5.5.1 of [@OIDC]) has the same effect, but fewer authorization servers support it.
 
-NOTE: Authorization servers do not have to support the `claims` parameter or accept an expired ID Token in `id_token_hint`.
+The ID Token sent in `id_token_hint` will often have expired. Authorization servers should accept an expired ID Token for this purpose if they issued it and its signature is valid. Asking the client to obtain a fresh ID Token first would defeat the purpose.
 
-Identifying the end-user relies on the `sub` value being stable. Section 5.7 of [@OIDC] says that `iss` and `sub` together are the only claims a client can rely on as a stable identifier for the end-user. Some ecosystems have allowed `sub` to contain a value that changes on each authorization, such as a consent identifier. Clients in these ecosystems cannot use OpenID Connect to identify end-users, including to confirm that the same end-user is authorizing again. Ecosystems that need clients to identify end-users should require a stable `sub` value. Where correlation between clients is a concern, this can be a pairwise identifier (Section 8 of [@OIDC]).
+This relies on the `sub` value being stable (Section 5.7 of [@OIDC]). Ecosystems that need clients to confirm the end-user should not allow a `sub` value that changes on each authorization, such as a consent identifier. Where correlation between clients is a concern, `sub` can be a pairwise identifier (Section 8 of [@OIDC]).
 
 ## Access Token Size Considerations
 
