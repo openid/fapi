@@ -1206,7 +1206,7 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left"></td>
 <td class="center">fapi-2-implementation-advice</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tonge</td>
@@ -1221,7 +1221,7 @@ li > p:last-of-type:only-child {
 <dd class="workgroup">fapi</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-18" class="published">18 November 2026</time>
+<time datetime="2026-12-09" class="published">9 December 2026</time>
     </dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
@@ -1323,26 +1323,29 @@ interpreted with their natural language meanings.<a href="#section-note.4-1" cla
                 <p id="section-toc.1-1.1.2.6.1"><a href="#section-1.6" class="auto internal xref">1.6</a>.  <a href="#name-pkce-downgrade" class="internal xref">PKCE Downgrade</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.7">
-                <p id="section-toc.1-1.1.2.7.1"><a href="#section-1.7" class="auto internal xref">1.7</a>.  <a href="#name-access-token-size-considera" class="internal xref">Access Token Size Considerations</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.7.2.1">
-                    <p id="section-toc.1-1.1.2.7.2.1.1"><a href="#section-1.7.1" class="auto internal xref">1.7.1</a>.  <a href="#name-security-and-performance" class="internal xref">Security and Performance</a></p>
-</li>
-                </ul>
+                <p id="section-toc.1-1.1.2.7.1"><a href="#section-1.7" class="auto internal xref">1.7</a>.  <a href="#name-native-applications" class="internal xref">Native Applications</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.8">
-                <p id="section-toc.1-1.1.2.8.1"><a href="#section-1.8" class="auto internal xref">1.8</a>.  <a href="#name-key-management" class="internal xref">Key Management</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.9">
-                <p id="section-toc.1-1.1.2.9.1"><a href="#section-1.9" class="auto internal xref">1.9</a>.  <a href="#name-troubleshooting-common-issu" class="internal xref">Troubleshooting Common Issues</a></p>
+                <p id="section-toc.1-1.1.2.8.1"><a href="#section-1.8" class="auto internal xref">1.8</a>.  <a href="#name-access-token-size-considera" class="internal xref">Access Token Size Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.9.2.1">
-                    <p id="section-toc.1-1.1.2.9.2.1.1"><a href="#section-1.9.1" class="auto internal xref">1.9.1</a>.  <a href="#name-connection-issues" class="internal xref">Connection Issues</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.8.2.1">
+                    <p id="section-toc.1-1.1.2.8.2.1.1"><a href="#section-1.8.1" class="auto internal xref">1.8.1</a>.  <a href="#name-security-and-performance" class="internal xref">Security and Performance</a></p>
 </li>
                 </ul>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.9">
+                <p id="section-toc.1-1.1.2.9.1"><a href="#section-1.9" class="auto internal xref">1.9</a>.  <a href="#name-key-management" class="internal xref">Key Management</a></p>
+</li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.10">
-                <p id="section-toc.1-1.1.2.10.1"><a href="#section-1.10" class="auto internal xref">1.10</a>. <a href="#name-authorization-server-handli" class="internal xref">Authorization Server Handling of Suspicious Requests</a></p>
+                <p id="section-toc.1-1.1.2.10.1"><a href="#section-1.10" class="auto internal xref">1.10</a>. <a href="#name-troubleshooting-common-issu" class="internal xref">Troubleshooting Common Issues</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.10.2.1">
+                    <p id="section-toc.1-1.1.2.10.2.1.1"><a href="#section-1.10.1" class="auto internal xref">1.10.1</a>.  <a href="#name-connection-issues" class="internal xref">Connection Issues</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.11">
+                <p id="section-toc.1-1.1.2.11.1"><a href="#section-1.11" class="auto internal xref">1.11</a>. <a href="#name-authorization-server-handli" class="internal xref">Authorization Server Handling of Suspicious Requests</a></p>
 </li>
             </ul>
 </li>
@@ -1618,25 +1621,45 @@ user-present regardless of context.<a href="#section-1.2.2.2-1.3.1" class="pilcr
 <p id="section-1.6-1">An authorization server that also serves clients that do not use PKCE <span>[<a href="#RFC7636" class="cite xref">RFC7636</a>]</span> can be subject to the PKCE downgrade attack described in Section 4.8 of <span>[<a href="#RFC9700" class="cite xref">RFC9700</a>]</span>. Section 4.8.2 of <span>[<a href="#RFC9700" class="cite xref">RFC9700</a>]</span> requires such an authorization server to reject a token request that contains a <code>code_verifier</code> if the authorization request did not contain a <code>code_challenge</code>.<a href="#section-1.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="access-token-size-considerations">
+<div id="native-applications">
 <section id="section-1.7">
-        <h3 id="name-access-token-size-considera">
-<a href="#section-1.7" class="section-number selfRef">1.7. </a><a href="#name-access-token-size-considera" class="section-name selfRef">Access Token Size Considerations</a>
+        <h3 id="name-native-applications">
+<a href="#section-1.7" class="section-number selfRef">1.7. </a><a href="#name-native-applications" class="section-name selfRef">Native Applications</a>
         </h3>
-<p id="section-1.7-1">As key size grows and more elements are added to access tokens, it's possible for the HTTP Authorization header containing the access token plus other headers to cumulatively be larger than the allowed buffer size for HTTP requests in many web infrastructure components. It is important to watch this closely via logging and alerting to ensure that production traffic is not adversely affected and that adjustments to the allowed buffer size can be made in a timely manner.<a href="#section-1.7-1" class="pilcrow">¶</a></p>
-<p id="section-1.7-2">Note: While OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> leaves token size decisions to the authorization server, implementers should be aware that many standard web servers reject headers larger than 8KB by default.<a href="#section-1.7-2" class="pilcrow">¶</a></p>
+<p id="section-1.7-1">Clients should use the authorization code flow with redirects when the end-user authenticates on the same device as the client, and should use CIBA <span>[<a href="#CIBA" class="cite xref">CIBA</a>]</span> only when the end-user authenticates on a separate authentication device.<a href="#section-1.7-1" class="pilcrow">¶</a></p>
+<p id="section-1.7-2">When both the client and the authorization server provide native applications, the end-user can move between them without using a browser:<a href="#section-1.7-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-1.7-3">
+<li id="section-1.7-3.1">clients should use claimed HTTPS redirect URIs as described in Section 7.2 of <span>[<a href="#RFC8252" class="cite xref">RFC8252</a>]</span>;<a href="#section-1.7-3.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-1.7-3.2">authorization servers should claim their authorization endpoint URL in their native application; and<a href="#section-1.7-3.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-1.7-3.3">clients and authorization servers should open these URLs in the other party's application if it is installed, and in a browser otherwise.<a href="#section-1.7-3.3" class="pilcrow">¶</a>
+</li>
+        </ol>
+<p id="section-1.7-4">The OpenID Foundation guest blog on app-to-app authorization <span>[<a href="#App2App" class="cite xref">App2App</a>]</span> describes this flow in more detail.<a href="#section-1.7-4" class="pilcrow">¶</a></p>
+<p id="section-1.7-5">NOTE 1: On iOS, the <code>universalLinksOnly</code> option, and on Android 11 and later, the <code>FLAG_ACTIVITY_REQUIRE_NON_BROWSER</code> intent flag, open a URL only if an installed application claims it, so that the application can fall back to a browser.<a href="#section-1.7-5" class="pilcrow">¶</a></p>
+<p id="section-1.7-6">NOTE 2: On Android 12 and later, an HTTPS URL that is not a verified Android App Link always opens in a browser, so the authorization endpoint URL and redirect URI need to be verified App Links. On earlier versions, the end-user can be offered any installed application that handles the same URL, which could be a malicious application.<a href="#section-1.7-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="access-token-size-considerations">
+<section id="section-1.8">
+        <h3 id="name-access-token-size-considera">
+<a href="#section-1.8" class="section-number selfRef">1.8. </a><a href="#name-access-token-size-considera" class="section-name selfRef">Access Token Size Considerations</a>
+        </h3>
+<p id="section-1.8-1">As key size grows and more elements are added to access tokens, it's possible for the HTTP Authorization header containing the access token plus other headers to cumulatively be larger than the allowed buffer size for HTTP requests in many web infrastructure components. It is important to watch this closely via logging and alerting to ensure that production traffic is not adversely affected and that adjustments to the allowed buffer size can be made in a timely manner.<a href="#section-1.8-1" class="pilcrow">¶</a></p>
+<p id="section-1.8-2">Note: While OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> leaves token size decisions to the authorization server, implementers should be aware that many standard web servers reject headers larger than 8KB by default.<a href="#section-1.8-2" class="pilcrow">¶</a></p>
 <div id="security-and-performance">
-<section id="section-1.7.1">
+<section id="section-1.8.1">
           <h4 id="name-security-and-performance">
-<a href="#section-1.7.1" class="section-number selfRef">1.7.1. </a><a href="#name-security-and-performance" class="section-name selfRef">Security and Performance</a>
+<a href="#section-1.8.1" class="section-number selfRef">1.8.1. </a><a href="#name-security-and-performance" class="section-name selfRef">Security and Performance</a>
           </h4>
-<p id="section-1.7.1-1">Large access tokens can impact both security and performance:<a href="#section-1.7.1-1" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="compact type-1" id="section-1.7.1-2">
-<li id="section-1.7.1-2.1">Large tokens increase the risk of header-based DDOS attacks<a href="#section-1.7.1-2.1" class="pilcrow">¶</a>
+<p id="section-1.8.1-1">Large access tokens can impact both security and performance:<a href="#section-1.8.1-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-1.8.1-2">
+<li id="section-1.8.1-2.1">Large tokens increase the risk of header-based DDOS attacks<a href="#section-1.8.1-2.1" class="pilcrow">¶</a>
 </li>
-            <li id="section-1.7.1-2.2">Larger tokens increase network latency and resource consumption<a href="#section-1.7.1-2.2" class="pilcrow">¶</a>
+            <li id="section-1.8.1-2.2">Larger tokens increase network latency and resource consumption<a href="#section-1.8.1-2.2" class="pilcrow">¶</a>
 </li>
-            <li id="section-1.7.1-2.3">Authorization servers should practice data minimization and only include necessary claims<a href="#section-1.7.1-2.3" class="pilcrow">¶</a>
+            <li id="section-1.8.1-2.3">Authorization servers should practice data minimization and only include necessary claims<a href="#section-1.8.1-2.3" class="pilcrow">¶</a>
 </li>
           </ol>
 </section>
@@ -1644,63 +1667,63 @@ user-present regardless of context.<a href="#section-1.2.2.2-1.3.1" class="pilcr
 </section>
 </div>
 <div id="key-management">
-<section id="section-1.8">
+<section id="section-1.9">
         <h3 id="name-key-management">
-<a href="#section-1.8" class="section-number selfRef">1.8. </a><a href="#name-key-management" class="section-name selfRef">Key Management</a>
+<a href="#section-1.9" class="section-number selfRef">1.9. </a><a href="#name-key-management" class="section-name selfRef">Key Management</a>
         </h3>
-<p id="section-1.8-1">Proper management of cryptographic keys is critical to the security of any FAPI 2.0 deployment.
+<p id="section-1.9-1">Proper management of cryptographic keys is critical to the security of any FAPI 2.0 deployment.
 The compromise of private keys used for client authentication, token signing, or message signing
 can lead to severe security breaches, including unauthorized access to protected resources and
-impersonation attacks.<a href="#section-1.8-1" class="pilcrow">¶</a></p>
-<p id="section-1.8-2">While detailed guidance on key management is out of scope for the FAPI specifications,
-implementers should ensure they have robust policies and procedures in place covering:<a href="#section-1.8-2" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="compact type-1" id="section-1.8-3">
-<li id="section-1.8-3.1">secure generation of cryptographic keys;<a href="#section-1.8-3.1" class="pilcrow">¶</a>
+impersonation attacks.<a href="#section-1.9-1" class="pilcrow">¶</a></p>
+<p id="section-1.9-2">While detailed guidance on key management is out of scope for the FAPI specifications,
+implementers should ensure they have robust policies and procedures in place covering:<a href="#section-1.9-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-1.9-3">
+<li id="section-1.9-3.1">secure generation of cryptographic keys;<a href="#section-1.9-3.1" class="pilcrow">¶</a>
 </li>
-          <li id="section-1.8-3.2">secure storage and protection of private keys;<a href="#section-1.8-3.2" class="pilcrow">¶</a>
+          <li id="section-1.9-3.2">secure storage and protection of private keys;<a href="#section-1.9-3.2" class="pilcrow">¶</a>
 </li>
-          <li id="section-1.8-3.3">key rotation and lifecycle management;<a href="#section-1.8-3.3" class="pilcrow">¶</a>
+          <li id="section-1.9-3.3">key rotation and lifecycle management;<a href="#section-1.9-3.3" class="pilcrow">¶</a>
 </li>
-          <li id="section-1.8-3.4">procedures for responding to key compromise;<a href="#section-1.8-3.4" class="pilcrow">¶</a>
+          <li id="section-1.9-3.4">procedures for responding to key compromise;<a href="#section-1.9-3.4" class="pilcrow">¶</a>
 </li>
-          <li id="section-1.8-3.5">access controls for key material;<a href="#section-1.8-3.5" class="pilcrow">¶</a>
+          <li id="section-1.9-3.5">access controls for key material;<a href="#section-1.9-3.5" class="pilcrow">¶</a>
 </li>
-          <li id="section-1.8-3.6">backup and recovery procedures.<a href="#section-1.8-3.6" class="pilcrow">¶</a>
+          <li id="section-1.9-3.6">backup and recovery procedures.<a href="#section-1.9-3.6" class="pilcrow">¶</a>
 </li>
         </ol>
-<p id="section-1.8-4">Implementers should refer to established guidance on cryptographic key management, such as
+<p id="section-1.9-4">Implementers should refer to established guidance on cryptographic key management, such as
 NIST Special Publication 800-57 <span>[<a href="#NIST.SP.800-57pt1r5" class="cite xref">NIST.SP.800-57pt1r5</a>]</span> and the OWASP Key Management Cheat Sheet
-<span>[<a href="#OWASP.KeyManagement" class="cite xref">OWASP.KeyManagement</a>]</span>.<a href="#section-1.8-4" class="pilcrow">¶</a></p>
-<p id="section-1.8-5">NOTE: Hardware Security Modules (HSMs) or similar secure key storage mechanisms are strongly
-recommended for production deployments, particularly for high-value use cases.<a href="#section-1.8-5" class="pilcrow">¶</a></p>
+<span>[<a href="#OWASP.KeyManagement" class="cite xref">OWASP.KeyManagement</a>]</span>.<a href="#section-1.9-4" class="pilcrow">¶</a></p>
+<p id="section-1.9-5">NOTE: Hardware Security Modules (HSMs) or similar secure key storage mechanisms are strongly
+recommended for production deployments, particularly for high-value use cases.<a href="#section-1.9-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="troubleshooting-common-issues">
-<section id="section-1.9">
+<section id="section-1.10">
         <h3 id="name-troubleshooting-common-issu">
-<a href="#section-1.9" class="section-number selfRef">1.9. </a><a href="#name-troubleshooting-common-issu" class="section-name selfRef">Troubleshooting Common Issues</a>
+<a href="#section-1.10" class="section-number selfRef">1.10. </a><a href="#name-troubleshooting-common-issu" class="section-name selfRef">Troubleshooting Common Issues</a>
         </h3>
 <div id="connection-issues">
-<section id="section-1.9.1">
+<section id="section-1.10.1">
           <h4 id="name-connection-issues">
-<a href="#section-1.9.1" class="section-number selfRef">1.9.1. </a><a href="#name-connection-issues" class="section-name selfRef">Connection Issues</a>
+<a href="#section-1.10.1" class="section-number selfRef">1.10.1. </a><a href="#name-connection-issues" class="section-name selfRef">Connection Issues</a>
           </h4>
 <div id="large-access-tokens">
-<section id="section-1.9.1.1">
+<section id="section-1.10.1.1">
             <h5 id="name-large-access-tokens">
-<a href="#section-1.9.1.1" class="section-number selfRef">1.9.1.1. </a><a href="#name-large-access-tokens" class="section-name selfRef">Large Access Tokens</a>
+<a href="#section-1.10.1.1" class="section-number selfRef">1.10.1.1. </a><a href="#name-large-access-tokens" class="section-name selfRef">Large Access Tokens</a>
             </h5>
-<p id="section-1.9.1.1-1">Implementers should consider logging the header size in order to catch issues with
-large access tokens or other potentially large headers.<a href="#section-1.9.1.1-1" class="pilcrow">¶</a></p>
-<p id="section-1.9.1.1-2">When access tokens are too large, implementers may encounter the following symptoms:<a href="#section-1.9.1.1-2" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="compact type-1" id="section-1.9.1.1-3">
-<li id="section-1.9.1.1-3.1">HTTP 431 (Request Header Fields Too Large) responses from web servers<a href="#section-1.9.1.1-3.1" class="pilcrow">¶</a>
+<p id="section-1.10.1.1-1">Implementers should consider logging the header size in order to catch issues with
+large access tokens or other potentially large headers.<a href="#section-1.10.1.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.10.1.1-2">When access tokens are too large, implementers may encounter the following symptoms:<a href="#section-1.10.1.1-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-1.10.1.1-3">
+<li id="section-1.10.1.1-3.1">HTTP 431 (Request Header Fields Too Large) responses from web servers<a href="#section-1.10.1.1-3.1" class="pilcrow">¶</a>
 </li>
-              <li id="section-1.9.1.1-3.2">Connection resets or timeouts when making requests with large tokens<a href="#section-1.9.1.1-3.2" class="pilcrow">¶</a>
+              <li id="section-1.10.1.1-3.2">Connection resets or timeouts when making requests with large tokens<a href="#section-1.10.1.1-3.2" class="pilcrow">¶</a>
 </li>
-              <li id="section-1.9.1.1-3.3">Inconsistent behavior where some requests succeed and others fail<a href="#section-1.9.1.1-3.3" class="pilcrow">¶</a>
+              <li id="section-1.10.1.1-3.3">Inconsistent behavior where some requests succeed and others fail<a href="#section-1.10.1.1-3.3" class="pilcrow">¶</a>
 </li>
-              <li id="section-1.9.1.1-3.4">Log entries showing truncated or malformed Authorization headers<a href="#section-1.9.1.1-3.4" class="pilcrow">¶</a>
+              <li id="section-1.10.1.1-3.4">Log entries showing truncated or malformed Authorization headers<a href="#section-1.10.1.1-3.4" class="pilcrow">¶</a>
 </li>
             </ol>
 </section>
@@ -1710,32 +1733,32 @@ large access tokens or other potentially large headers.<a href="#section-1.9.1.1
 </section>
 </div>
 <div id="authorization-server-handling-of-suspicious-requests">
-<section id="section-1.10">
+<section id="section-1.11">
         <h3 id="name-authorization-server-handli">
-<a href="#section-1.10" class="section-number selfRef">1.10. </a><a href="#name-authorization-server-handli" class="section-name selfRef">Authorization Server Handling of Suspicious Requests</a>
+<a href="#section-1.11" class="section-number selfRef">1.11. </a><a href="#name-authorization-server-handli" class="section-name selfRef">Authorization Server Handling of Suspicious Requests</a>
         </h3>
-<p id="section-1.10-1">Many Authorization Server implementations employ Web Application Firewalls (WAFs) and security rules to protect against common attacks such as XSS. This section provides guidance on balancing legitimate security concerns with the need to accept randomly generated values in parameters like state and nonce.<a href="#section-1.10-1" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-1.10-2">
-<li id="section-1.10-2.1">
-            <p id="section-1.10-2.1.1">Authorization Servers may reject authorization requests that contain suspicious parameter values which could indicate malicious intent, such as potential XSS attack vectors<a href="#section-1.10-2.1.1" class="pilcrow">¶</a></p>
+<p id="section-1.11-1">Many Authorization Server implementations employ Web Application Firewalls (WAFs) and security rules to protect against common attacks such as XSS. This section provides guidance on balancing legitimate security concerns with the need to accept randomly generated values in parameters like state and nonce.<a href="#section-1.11-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-1.11-2">
+<li id="section-1.11-2.1">
+            <p id="section-1.11-2.1.1">Authorization Servers may reject authorization requests that contain suspicious parameter values which could indicate malicious intent, such as potential XSS attack vectors<a href="#section-1.11-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.10-2.2">
-            <p id="section-1.10-2.2.1">While Authorization Servers should evaluate requests for potential security issues, they should not implement blanket restrictions that block certain characters (e.g., "&lt;") entirely<a href="#section-1.10-2.2.1" class="pilcrow">¶</a></p>
+          <li id="section-1.11-2.2">
+            <p id="section-1.11-2.2.1">While Authorization Servers should evaluate requests for potential security issues, they should not implement blanket restrictions that block certain characters (e.g., "&lt;") entirely<a href="#section-1.11-2.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.10-2.3">
-            <p id="section-1.10-2.3.1">Authorization Servers should accept any random state/nonce values that comply with the underlying specifications<a href="#section-1.10-2.3.1" class="pilcrow">¶</a></p>
+          <li id="section-1.11-2.3">
+            <p id="section-1.11-2.3.1">Authorization Servers should accept any random state/nonce values that comply with the underlying specifications<a href="#section-1.11-2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.10-2.4">
-            <p id="section-1.10-2.4.1">When rejecting suspicious requests, Authorization Servers should return or show appropriate error responses as defined in OAuth 2.0 and related specifications<a href="#section-1.10-2.4.1" class="pilcrow">¶</a></p>
+          <li id="section-1.11-2.4">
+            <p id="section-1.11-2.4.1">When rejecting suspicious requests, Authorization Servers should return or show appropriate error responses as defined in OAuth 2.0 and related specifications<a href="#section-1.11-2.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.10-2.5">
-            <p id="section-1.10-2.5.1">Clients should use URL-safe characters when generating values for <code>state</code> and <code>nonce</code> parameters<a href="#section-1.10-2.5.1" class="pilcrow">¶</a></p>
+          <li id="section-1.11-2.5">
+            <p id="section-1.11-2.5.1">Clients should use URL-safe characters when generating values for <code>state</code> and <code>nonce</code> parameters<a href="#section-1.11-2.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-1.10-2.6">
-            <p id="section-1.10-2.6.1">If a client needs to include non-URL-safe characters in the <code>state</code> parameter, it should base64url encode the value, as Authorization Servers may reject values containing characters that resemble attack vectors<a href="#section-1.10-2.6.1" class="pilcrow">¶</a></p>
+          <li id="section-1.11-2.6">
+            <p id="section-1.11-2.6.1">If a client needs to include non-URL-safe characters in the <code>state</code> parameter, it should base64url encode the value, as Authorization Servers may reject values containing characters that resemble attack vectors<a href="#section-1.11-2.6.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-1.10-3">NOTE: What constitutes a suspicious or malicious request may vary depending on the threat model of each Authorization Server implementation. This document intentionally avoids providing an exhaustive list of patterns to block, as such a list would quickly become outdated and might provide a false sense of security.<a href="#section-1.10-3" class="pilcrow">¶</a></p>
+<p id="section-1.11-3">NOTE: What constitutes a suspicious or malicious request may vary depending on the threat model of each Authorization Server implementation. This document intentionally avoids providing an exhaustive list of patterns to block, as such a list would quickly become outdated and might provide a false sense of security.<a href="#section-1.11-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1753,6 +1776,14 @@ large access tokens or other potentially large headers.<a href="#section-1.9.1.1
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
       </h2>
 <dl class="references">
+<dt id="App2App">[App2App]</dt>
+      <dd>
+<span class="refAuthor">Heenan, J.</span>, <span class="refTitle">"Implementing App-to-App Authorisation in OAuth2/OpenID Connect"</span>, <time datetime="2019-10-21" class="refDate">21 October 2019</time>, <span>&lt;<a href="https://openid.net/guest-blog-implementing-app-to-app-authorisation-in-oauth2-openid-connect/">https://openid.net/guest-blog-implementing-app-to-app-authorisation-in-oauth2-openid-connect/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="CIBA">[CIBA]</dt>
+      <dd>
+<span class="refAuthor">Fernandez Rodriguez, G.</span>, <span class="refAuthor">Walter, F.</span>, <span class="refAuthor">Nennker, A.</span>, <span class="refAuthor">Tonge, D.</span>, and <span class="refAuthor">B. Campbell</span>, <span class="refTitle">"OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0"</span>, <time datetime="2021-09-01" class="refDate">1 September 2021</time>, <span>&lt;<a href="http://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html">http://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="FAPI2_Security_Profile">[FAPI2_Security_Profile]</dt>
       <dd>
 <span class="refAuthor">Fett, D.</span>, <span class="refAuthor">Tonge, D.</span>, and <span class="refAuthor">J. Heenan</span>, <span class="refTitle">"FAPI 2.0 Security Profile"</span>, <time datetime="2025-02-22" class="refDate">22 February 2025</time>, <span>&lt;<a href="https://openid.net/specs/fapi-security-profile-2_0-final.html">https://openid.net/specs/fapi-security-profile-2_0-final.html</a>&gt;</span>. </dd>
@@ -1788,6 +1819,10 @@ large access tokens or other potentially large headers.<a href="#section-1.9.1.1
 <dt id="RFC7636">[RFC7636]</dt>
       <dd>
 <span class="refAuthor">Sakimura, N., Ed.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Agarwal</span>, <span class="refTitle">"Proof Key for Code Exchange by OAuth Public Clients"</span>, <span class="seriesInfo">RFC 7636</span>, <span class="seriesInfo">DOI 10.17487/RFC7636</span>, <time datetime="2015-09" class="refDate">September 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7636">https://www.rfc-editor.org/info/rfc7636</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8252">[RFC8252]</dt>
+      <dd>
+<span class="refAuthor">Denniss, W.</span> and <span class="refAuthor">J. Bradley</span>, <span class="refTitle">"OAuth 2.0 for Native Apps"</span>, <span class="seriesInfo">BCP 212</span>, <span class="seriesInfo">RFC 8252</span>, <span class="seriesInfo">DOI 10.17487/RFC8252</span>, <time datetime="2017-10" class="refDate">October 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8252">https://www.rfc-editor.org/info/rfc8252</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8705">[RFC8705]</dt>
       <dd>
