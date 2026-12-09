@@ -191,6 +191,44 @@ DPoP may be more suitable when:
 
 Implementers should not use both DPoP and MTLS simultaneously for sender constraining.
 
+## Organization-Level Certificates
+
+Some ecosystems issue certificates to organizations rather than to individual clients, for example eIDAS certificates. Such a certificate identifies the organization, not the client software, and one organization can operate several clients, which can have different permissions.
+
+NOTE: Some ecosystems use these certificates for mutual TLS, including for certificate-bound access tokens as described in Section 3 of [@RFC8705], and authenticate each client using `private_key_jwt` (Section 9 of [@OIDC]) with keys registered for that client. The authorization server can then identify the individual client rather than only the organization.
+
+## JARM Downgrade
+
+A client should reject the response if it requests a JARM [@JARM] response from an authorization server that advertises JARM support in its `response_modes_supported` metadata but receives the authorization response parameters, such as `code` and `state`, directly instead of in a `response` JWT.
+
+## PKCE Downgrade
+
+An authorization server that also serves clients that do not use PKCE [@RFC7636] can be subject to the PKCE downgrade attack described in Section 4.8 of [@RFC9700]. Section 4.8.2 of [@RFC9700] requires such an authorization server to reject a token request that contains a `code_verifier` if the authorization request did not contain a `code_challenge`.
+
+## Native Applications
+
+Clients should use the authorization code flow with redirects when the end-user authenticates on the same device as the client, and should use CIBA [@CIBA] only when the end-user authenticates on a separate authentication device.
+
+When both the client and the authorization server provide native applications, the end-user can move between them without using a browser:
+
+1. clients should use claimed HTTPS redirect URIs as described in Section 7.2 of [@RFC8252];
+2. authorization servers should claim their authorization endpoint URL in their native application; and
+3. clients and authorization servers should open these URLs in the other party's application if it is installed, and in a browser otherwise.
+
+The OpenID Foundation guest blog on app-to-app authorization [@App2App] describes this flow in more detail.
+
+NOTE 1: On iOS, the `universalLinksOnly` option, and on Android 11 and later, the `FLAG_ACTIVITY_REQUIRE_NON_BROWSER` intent flag, open a URL only if an installed application claims it, so that the application can fall back to a browser.
+
+NOTE 2: On Android 12 and later, an HTTPS URL that is not a verified Android App Link always opens in a browser, so the authorization endpoint URL and redirect URI need to be verified App Links. On earlier versions, the end-user can be offered any installed application that handles the same URL, which could be a malicious application.
+
+## Confirming the Same End-User
+
+OAuth does not identify the end-user to the client, and the FAPI 2.0 Security Profile [@FAPI2_Security_Profile] does not require OpenID Connect. Where a client needs to confirm that the same end-user is authorizing again, for example to extend an existing grant, it can use OpenID Connect and send the ID Token from the earlier authorization in the `id_token_hint` parameter (Section 3.1.2.1 of [@OIDC]). The client should then check that the `sub` claim in the returned ID Token is the same. Requesting the expected `sub` value using the `claims` parameter (Section 5.5.1 of [@OIDC]) has the same effect, but fewer authorization servers support it.
+
+The ID Token sent in `id_token_hint` will often have expired. Authorization servers should accept an expired ID Token for this purpose if they issued it and its signature is valid. Asking the client to obtain a fresh ID Token first would defeat the purpose.
+
+This relies on the `sub` value being stable (Section 5.7 of [@OIDC]). Ecosystems that need clients to confirm the end-user should not allow a `sub` value that changes on each authorization, such as a consent identifier. Where correlation between clients is a concern, `sub` can be a pairwise identifier (Section 8 of [@OIDC]).
+
 ## Access Token Size Considerations
 
 As key size grows and more elements are added to access tokens, it's possible for the HTTP Authorization header containing the access token plus other headers to cumulatively be larger than the allowed buffer size for HTTP requests in many web infrastructure components. It is important to watch this closely via logging and alerting to ensure that production traffic is not adversely affected and that adjustments to the allowed buffer size can be made in a timely manner.
@@ -263,11 +301,31 @@ Many Authorization Server implementations employ Web Application Firewalls (WAFs
 
 NOTE: What constitutes a suspicious or malicious request may vary depending on the threat model of each Authorization Server implementation. This document intentionally avoids providing an exhaustive list of patterns to block, as such a list would quickly become outdated and might provide a false sense of security.
 
+## Errors Shown to the End-User
+
+When the authorization server cannot return an error to the client, for example because the client identifier or redirect URI is missing or invalid (Section 4.1.2.1 of [@RFC6749]), it shows an error to the end-user instead. The authorization server can choose not to reveal the details of the error, but the message should not be factually incorrect when read by either the end-user or the client's developer. For example, "Something went wrong" is acceptable, but "Something went wrong, please try again" is not, because trying again does not fix an invalid request.
+
+## Consent and Authorization Screens
+
+Section 5.3.2.2 of the FAPI 2.0 Security Profile [@FAPI2_Security_Profile] says that authorization servers should provide end-users with all necessary information to make an informed decision about whether to consent, including the identity of the client and the scope of the authorization. It does not define how this information is presented, which varies between ecosystems and with local regulation, for example data protection law. OpenID Foundation conformance tests do not check that the information shown to the end-user matches the access being granted.
+
+Ecosystems should define requirements for this information, particularly where authorization details [@RFC9396] or ecosystem-specific permissions are used, and check them as part of their own certification processes. For example, the UK Open Banking Customer Experience Guidelines [@OBUK.CEG] set out what end-users are shown when they give and manage consent.
+
 # Acknowledgements
 
 This document was developed by the OpenID FAPI Working Group.
 
 {backmatter}
+
+<reference anchor="App2App" target="https://openid.net/guest-blog-implementing-app-to-app-authorisation-in-oauth2-openid-connect/">
+  <front>
+    <title>Implementing App-to-App Authorisation in OAuth2/OpenID Connect</title>
+    <author initials="J." surname="Heenan" fullname="Joseph Heenan">
+      <organization>Fintech Labs</organization>
+    </author>
+    <date day="21" month="October" year="2019"/>
+  </front>
+</reference>
 
 <reference anchor="attackermodel" target="https://openid.net/specs/fapi-attacker-model-2_0-final.html">
   <front>
@@ -277,6 +335,28 @@ This document was developed by the OpenID FAPI Working Group.
     </author>
    <date day="18" month="Feb" year="2025"/>
   </front>
+</reference>
+
+<reference anchor="CIBA" target="http://openid.net/specs/openid-client-initiated-backchannel-authentication-core-1_0.html">
+    <front>
+        <title>OpenID Connect Client-Initiated Backchannel Authentication Flow - Core 1.0</title>
+        <author initials="G." surname="Fernandez Rodriguez" fullname="Gonzalo Fernandez Rodriguez">
+            <organization>Telefonica I+D</organization>
+        </author>
+        <author initials="F." surname="Walter" fullname="Florian Walter">
+            <organization>Deutsche Telekom AG</organization>
+        </author>
+        <author initials="A." surname="Nennker" fullname="Axel Nennker">
+            <organization>Deutsche Telekom AG</organization>
+        </author>
+        <author initials="D." surname="Tonge" fullname="Dave Tonge">
+            <organization>Moneyhub</organization>
+        </author>
+        <author initials="B." surname="Campbell" fullname="Brian Campbell">
+            <organization>Ping Identity</organization>
+        </author>
+        <date day="1" month="September" year="2021" />
+    </front>
 </reference>
 
 <reference anchor="FAPI2_Security_Profile" target="https://openid.net/specs/fapi-security-profile-2_0-final.html">
@@ -317,6 +397,19 @@ This document was developed by the OpenID FAPI Working Group.
 </front>
 </reference>
 
+<reference anchor="JARM" target="https://openid.net/specs/oauth-v2-jarm-final.html">
+  <front>
+    <title>JWT Secured Authorization Response Mode for OAuth 2.0 (JARM)</title>
+    <author initials="T." surname="Lodderstedt" fullname="Torsten Lodderstedt">
+      <organization>Yes</organization>
+    </author>
+    <author initials="B." surname="Campbell" fullname="Brian Campbell">
+      <organization>Ping</organization>
+    </author>
+   <date day="9" month="Nov" year="2022"/>
+  </front>
+</reference>
+
 <reference anchor="NIST.SP.800-57pt1r5" target="https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final">
 <front>
 <title>Recommendation for Key Management: Part 1 – General</title>
@@ -325,6 +418,38 @@ This document was developed by the OpenID FAPI Working Group.
     </author>
    <date month="May" year="2020"/>
 </front>
+</reference>
+
+<reference anchor="OBUK.CEG" target="https://standards.openbanking.org.uk/customer-experience-guidelines/">
+  <front>
+    <title>Customer Experience Guidelines</title>
+    <author>
+      <organization>Open Banking Limited</organization>
+    </author>
+    <date day="18" month="March" year="2026"/>
+  </front>
+</reference>
+
+<reference anchor="OIDC" target="https://openid.net/specs/openid-connect-core-1_0.html">
+  <front>
+    <title>OpenID Connect Core 1.0 incorporating errata set 2</title>
+    <author initials="N." surname="Sakimura" fullname="Nat Sakimura">
+      <organization>NAT.Consulting</organization>
+    </author>
+    <author initials="J." surname="Bradley" fullname="John Bradley">
+      <organization>Yubico</organization>
+    </author>
+    <author initials="M." surname="Jones" fullname="Mike Jones">
+      <organization>Self-Issued Consulting</organization>
+    </author>
+    <author initials="B." surname="de Medeiros" fullname="Breno de Medeiros">
+      <organization>Google</organization>
+    </author>
+    <author initials="C." surname="Mortimore" fullname="Chuck Mortimore">
+      <organization>Disney</organization>
+    </author>
+    <date day="15" month="December" year="2023"/>
+  </front>
 </reference>
 
 <reference anchor="OWASP.KeyManagement" target="https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html">
@@ -343,3 +468,14 @@ Copyright (c) 2026 The OpenID Foundation.
 The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft, Final Specification, or Final Specification Incorporating Errata Corrections solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts, Final Specifications, and Final Specification Incorporating Errata Corrections based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.
 
 The technology described in this specification was made available from contributions from various sources, including members of the OpenID Foundation and others. Although the OpenID Foundation has taken steps to help ensure that the technology is available for distribution, it takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this specification or the extent to which any license under such rights might or might not be available; neither does it represent that it has made any independent effort to identify any such rights. The OpenID Foundation and the contributors to this specification make no (and hereby expressly disclaim any) warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to this specification, and the entire risk as to implementing this specification is assumed by the implementer. The OpenID Intellectual Property Rights policy requires contributors to offer a patent promise not to assert certain patent claims against other contributors and against implementers. The OpenID Foundation invites any interested party to bring to its attention any copyrights, patents, patent applications, or other proprietary rights that may cover technology that may be required to practice this specification.
+
+# Document History
+
+[[ To be removed from the final specification ]]
+
+-01
+
+ * align document structure with other FAPI drafts
+ * cite the published FAPI 2.0 specifications and RFC 9562
+ * only echo `x-fapi-interaction-id` values that are UUIDs
+ * add advice on organization-level certificates, JARM downgrade, PKCE downgrade, native applications, confirming the same end-user, errors shown to the end-user and consent screens
