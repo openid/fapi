@@ -221,6 +221,14 @@ NOTE 1: On iOS, the `universalLinksOnly` option, and on Android 11 and later, th
 
 NOTE 2: On Android 12 and later, an HTTPS URL that is not a verified Android App Link always opens in a browser, so the authorization endpoint URL and redirect URI need to be verified App Links. On earlier versions, the end-user can be offered any installed application that handles the same URL, which could be a malicious application.
 
+## Confirming the Same End-User
+
+OAuth does not identify the end-user to the client, and the FAPI 2.0 Security Profile [@FAPI2_Security_Profile] does not require OpenID Connect. Where a client needs to confirm that the same end-user is authorizing again, for example to extend an existing grant, it can use OpenID Connect and either send an `id_token_hint` or request the expected `sub` value using the `claims` parameter, as described in Section 3.1.2.2 of [@OIDC]. The client should then check the `sub` claim in the returned ID Token.
+
+NOTE: Authorization servers do not have to support the `claims` parameter or accept an expired ID Token in `id_token_hint`.
+
+Identifying the end-user relies on the `sub` value being stable. Section 5.7 of [@OIDC] says that `iss` and `sub` together are the only claims a client can rely on as a stable identifier for the end-user. Some ecosystems have allowed `sub` to contain a value that changes on each authorization, such as a consent identifier. Clients in these ecosystems cannot use OpenID Connect to identify end-users, including to confirm that the same end-user is authorizing again. Ecosystems that need clients to identify end-users should require a stable `sub` value. Where correlation between clients is a concern, this can be a pairwise identifier (Section 8 of [@OIDC]).
+
 ## Access Token Size Considerations
 
 As key size grows and more elements are added to access tokens, it's possible for the HTTP Authorization header containing the access token plus other headers to cumulatively be larger than the allowed buffer size for HTTP requests in many web infrastructure components. It is important to watch this closely via logging and alerting to ensure that production traffic is not adversely affected and that adjustments to the allowed buffer size can be made in a timely manner.
@@ -292,6 +300,10 @@ Many Authorization Server implementations employ Web Application Firewalls (WAFs
 6. If a client needs to include non-URL-safe characters in the `state` parameter, it should base64url encode the value, as Authorization Servers may reject values containing characters that resemble attack vectors
 
 NOTE: What constitutes a suspicious or malicious request may vary depending on the threat model of each Authorization Server implementation. This document intentionally avoids providing an exhaustive list of patterns to block, as such a list would quickly become outdated and might provide a false sense of security.
+
+## Errors Shown to the End-User
+
+When the authorization server cannot return an error to the client, for example because the client identifier or redirect URI is missing or invalid (Section 4.1.2.1 of [@RFC6749]), it shows an error to the end-user instead. The authorization server can choose not to reveal the details of the error, but the message should not be factually incorrect when read by either the end-user or the client's developer. For example, "Something went wrong" is acceptable, but "Something went wrong, please try again" is not, because trying again does not fix an invalid request.
 
 # Acknowledgements
 
