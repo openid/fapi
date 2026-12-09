@@ -1206,7 +1206,7 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left"></td>
 <td class="center">fapi-2-implementation-advice</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tonge</td>
@@ -1221,7 +1221,7 @@ li > p:last-of-type:only-child {
 <dd class="workgroup">fapi</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-18" class="published">18 November 2026</time>
+<time datetime="2026-12-09" class="published">9 December 2026</time>
     </dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
@@ -1349,6 +1349,9 @@ interpreted with their natural language meanings.<a href="#section-note.4-1" cla
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.12">
                 <p id="section-toc.1-1.1.2.12.1"><a href="#section-1.12" class="auto internal xref">1.12</a>. <a href="#name-authorization-server-handli" class="internal xref">Authorization Server Handling of Suspicious Requests</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.13">
+                <p id="section-toc.1-1.1.2.13.1"><a href="#section-1.13" class="auto internal xref">1.13</a>. <a href="#name-errors-shown-to-the-end-use" class="internal xref">Errors Shown to the End-User</a></p>
 </li>
             </ul>
 </li>
@@ -1772,6 +1775,14 @@ large access tokens or other potentially large headers.<a href="#section-1.11.1.
 </li>
         </ol>
 <p id="section-1.12-3">NOTE: What constitutes a suspicious or malicious request may vary depending on the threat model of each Authorization Server implementation. This document intentionally avoids providing an exhaustive list of patterns to block, as such a list would quickly become outdated and might provide a false sense of security.<a href="#section-1.12-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="errors-shown-to-the-end-user">
+<section id="section-1.13">
+        <h3 id="name-errors-shown-to-the-end-use">
+<a href="#section-1.13" class="section-number selfRef">1.13. </a><a href="#name-errors-shown-to-the-end-use" class="section-name selfRef">Errors Shown to the End-User</a>
+        </h3>
+<p id="section-1.13-1">When the authorization server cannot return an error to the client, for example because the client identifier or redirect URI is missing or invalid (Section 4.1.2.1 of <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>), it shows an error to the end-user instead. The authorization server can choose not to reveal the details of the error, but the message should not be factually incorrect when read by either the end-user or the client's developer. For example, "Something went wrong" is acceptable, but "Something went wrong, please try again" is not, because trying again does not fix an invalid request.<a href="#section-1.13-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
