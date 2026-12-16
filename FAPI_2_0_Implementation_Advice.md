@@ -191,6 +191,16 @@ DPoP may be more suitable when:
 
 Implementers should not use both DPoP and MTLS simultaneously for sender constraining.
 
+## Confirming the Same End-User
+
+OAuth does not identify the end-user to the client, and the FAPI 2.0 Security Profile [@FAPI2_Security_Profile] does not require OpenID Connect. Some clients need to confirm that the end-user is the same person who authorized earlier, for example before extending an existing grant. This section explains how clients can do this when the authorization server supports OpenID Connect, and what those authorization servers should support.
+
+The client can send the ID Token from the earlier authorization in the `id_token_hint` parameter (Section 3.1.2.1 of [@OIDC]). When the new ID Token is returned, the client should compare its `iss` and `sub` claims with those of the earlier ID Token. If either differs, the client should treat the end-user as a different person, for example by not extending the existing grant. Requesting the expected `sub` value using the `claims` parameter (Section 5.5.1 of [@OIDC]) has the same effect, but fewer authorization servers support it.
+
+The ID Token sent as the hint will often have expired. Section 3.1.2.2 of [@OIDC] requires the authorization server to validate that it issued the ID Token, and says it should accept the ID Token even when `exp` has passed if the client has a current or recent session at the authorization server. Authorization servers should follow this, so that clients do not need a fresh ID Token to confirm the end-user.
+
+This relies on the `sub` value being stable (Section 5.7 of [@OIDC]). Ecosystems that need clients to confirm the end-user should not allow a `sub` value that changes on each authorization, such as a consent identifier. Where correlation between clients is a concern, `sub` can be a pairwise identifier (Section 8 of [@OIDC]).
+
 ## Access Token Size Considerations
 
 As key size grows and more elements are added to access tokens, it's possible for the HTTP Authorization header containing the access token plus other headers to cumulatively be larger than the allowed buffer size for HTTP requests in many web infrastructure components. It is important to watch this closely via logging and alerting to ensure that production traffic is not adversely affected and that adjustments to the allowed buffer size can be made in a timely manner.
